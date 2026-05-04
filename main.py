@@ -10,7 +10,12 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
-    p = Player(x=SCREEN_WIDTH/2, y=SCREEN_HEIGHT/2, radius=PLAYER_RADIUS)
+    # Create groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+    p1 = Player(x=SCREEN_WIDTH/2, y=SCREEN_HEIGHT/2, radius=PLAYER_RADIUS)
 
     while True:
 
@@ -21,8 +26,11 @@ def main():
                 return
 
         screen.fill("black")
-        p.update(dt)
-        p.draw(screen)
+
+        updatable.update(dt)
+        for obj in drawable:
+            obj.draw(screen)
+
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000
