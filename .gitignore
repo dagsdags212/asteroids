@@ -10,3 +10,4 @@ wheels/
 .venv
 game_state.jsonl
 uv.lock
+game_events.jsonl
